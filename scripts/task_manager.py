@@ -1,6 +1,4 @@
-import json
-import pytest
-
+from json import load, dump
 
 
 class TaskManager:
@@ -8,16 +6,16 @@ class TaskManager:
         self.tasks = []
 
 
-    def _is_valid_index(self, index: int):
+    def _is_valid_index(self, index: int) -> bool:
         return type(index) is int and 0 <= index < len(self.tasks)
 
 
-    def add_task(self, description:str):
+    def add_task(self, description:str) -> None:
         self.tasks.append({"description" : description,
         "completed" : False})
 
 
-    def complete_task(self, index: int):
+    def complete_task(self, index: int) -> None:
         if not self._is_valid_index(index):
             print("некорректный индекс")
             return
@@ -25,7 +23,7 @@ class TaskManager:
         self.tasks[index]["completed"] = True
 
 
-    def remove_task(self, index: int):
+    def remove_task(self, index: int) -> None:
         if not self._is_valid_index(index):
             print("некорректный индекс")
             return
@@ -33,17 +31,17 @@ class TaskManager:
         self.tasks.pop(index)
 
 
-    def save_to_json(self, filename: str):
+    def save_to_json(self, filename: str) -> None:
         with open(filename, "w") as file:
-            json.dump(self.tasks, file)
+            dump(self.tasks, file)
 
 
-    def load_from_json(self, filename: str):
+    def load_from_json(self, filename: str) -> None:
         with open(filename, "r") as file:
-            self.tasks = json.load(file)
+            self.tasks = load(file)
 
 
-    def show_tasks(self):
+    def show_tasks(self) -> None:
         for task in self.tasks:
             print(task)
 
